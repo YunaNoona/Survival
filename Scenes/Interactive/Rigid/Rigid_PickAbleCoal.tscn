@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://huciapanrji8"]
+
+[ext_resource type="PackedScene" uid="uid://b15kwe4iwfpso" path="res://Scenes/Interactive/Rigid/RigidPickAble.tscn" id="1_xklsq"]
+[ext_resource type="PackedScene" uid="uid://d0x8c8c7h76wl" path="res://Assets/Meshes/Scene/Coal.tscn" id="2_00nwb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_00nwb"]
+radius = 0.094693236
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_00nwb"]
+points = PackedVector3Array(0.001142934, -0.07938762, -0.028417535, -0.07884047, -0.035493463, -0.056093417, -0.016327731, -0.009641059, -0.10030921, 0.08732826, -0.032952853, 0.0027323067, 0.037515484, -0.05097744, 0.09189728, -0.07879113, -0.05839327, 0.043416232, -0.08073231, 0.036021225, -0.021662615, -0.041744098, 0.054938465, -0.08882584, 0.031214856, 0.057324573, -0.07091565, 0.06263573, 0.062062457, 0.050093964, -0.00489448, 0.020794742, 0.096857324, 0.002343841, 0.09598301, 0.008966133)
+
+[node name="Rigid_PickAbleCoal" instance=ExtResource("1_xklsq")]
+collision_layer = 32
+collision_mask = 113
+
+[node name="Pickuppable" parent="." index="0"]
+item_key = 6
+prompt = "Pickup Coal"
+
+[node name="CollisionShape3D" parent="Pickuppable" index="0"]
+shape = SubResource("SphereShape3D_00nwb")
+
+[node name="Coal" parent="." index="1" instance=ExtResource("2_00nwb")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2"]
+shape = SubResource("ConvexPolygonShape3D_00nwb")

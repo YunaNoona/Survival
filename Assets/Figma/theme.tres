@@ -1,0 +1,27 @@
+[gd_resource type="Theme" format=3 uid="uid://bj4h8uu0skiw4"]
+
+[ext_resource type="Texture2D" uid="uid://cr6hda37ko2du" path="res://Assets/Figma/Empty.png" id="1"]
+[ext_resource type="FontFile" uid="uid://b4o342b2uagkc" path="res://Assets/Fonts/AmaticSC-Bold.ttf" id="1_x6p6a"]
+[ext_resource type="Texture2D" uid="uid://bioul8nycwyxg" path="res://Assets/Figma/Selected.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://buu722m2vttnm" path="res://Assets/Figma/Hover.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://o3njkdqlgtwh" path="res://Assets/Figma/Normal.png" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="1"]
+texture = ExtResource("1")
+
+[sub_resource type="StyleBoxTexture" id="2"]
+texture = ExtResource("2")
+
+[sub_resource type="StyleBoxTexture" id="3"]
+texture = ExtResource("3")
+
+[sub_resource type="StyleBoxTexture" id="4"]
+texture = ExtResource("4")
+
+[resource]
+Button/fonts/font = ExtResource("1_x6p6a")
+Button/styles/disabled = SubResource("1")
+Button/styles/focus = SubResource("2")
+Button/styles/hover = SubResource("3")
+Button/styles/normal = SubResource("4")
+Button/styles/pressed = SubResource("2")

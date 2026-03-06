@@ -1,0 +1,191 @@
+[gd_scene load_steps=5 format=3 uid="uid://b688tg5fnfg48"]
+
+[ext_resource type="Texture2D" uid="uid://dhyppu1wj5v77" path="res://Assets/Textures/UI/PanelSetBeige.png" id="1_panel"]
+[ext_resource type="Texture2D" uid="uid://cit3w8ihb4nta" path="res://Assets/Textures/UI/Cross.png" id="2_cross"]
+[ext_resource type="PackedScene" uid="uid://skillnode001" path="res://Scenes/UI/SkillNode.tscn" id="3_skillnode"]
+[ext_resource type="Script" uid="uid://002jqi833f0f" path="res://Scripts/UI/SkillTree.gd" id="4_skilltree"]
+
+[node name="SkillTree" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("4_skilltree")
+skill_node_scene = ExtResource("3_skillnode")
+
+[node name="Background" type="NinePatchRect" parent="."]
+custom_minimum_size = Vector2(1600, 900)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -750.0
+offset_top = -350.0
+offset_right = 750.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1_panel")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TreeArea" type="PanelContainer" parent="Background/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(900, 600)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/HBoxContainer/TreeArea"]
+custom_minimum_size = Vector2(1000, 700)
+layout_mode = 2
+
+[node name="TreeCanvas" type="Control" parent="Background/MarginContainer/HBoxContainer/TreeArea/ScrollContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(2500, 2000)
+layout_mode = 2
+
+[node name="ConnectionLines" type="Node2D" parent="Background/MarginContainer/HBoxContainer/TreeArea/ScrollContainer/TreeCanvas"]
+unique_name_in_owner = true
+
+[node name="SkillNodes" type="Node2D" parent="Background/MarginContainer/HBoxContainer/TreeArea/ScrollContainer/TreeCanvas"]
+unique_name_in_owner = true
+
+[node name="RightPanel" type="VBoxContainer" parent="Background/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="Background/MarginContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Background/MarginContainer/HBoxContainer/RightPanel/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.0627451, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Skill Tree"
+horizontal_alignment = 1
+
+[node name="XPDisplay" type="HBoxContainer" parent="Background/MarginContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="XPLabel" type="Label" parent="Background/MarginContainer/HBoxContainer/RightPanel/XPDisplay"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67058825, 0.023529412, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Available XP: "
+
+[node name="XPValue" type="Label" parent="Background/MarginContainer/HBoxContainer/RightPanel/XPDisplay"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67058825, 0.023529412, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "0"
+
+[node name="CategoryTabs" type="HBoxContainer" parent="Background/MarginContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CombatTab" type="Button" parent="Background/MarginContainer/HBoxContainer/RightPanel/CategoryTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+theme_override_colors/font_pressed_color = Color(0.8681636, 0.93896914, 1.540184e-06, 1)
+theme_override_font_sizes/font_size = 18
+text = "Combat"
+
+[node name="SurvivalTab" type="Button" parent="Background/MarginContainer/HBoxContainer/RightPanel/CategoryTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+theme_override_colors/font_pressed_color = Color(0.8681636, 0.93896914, 1.540184e-06, 1)
+theme_override_font_sizes/font_size = 18
+text = "Survival"
+
+[node name="CraftingTab" type="Button" parent="Background/MarginContainer/HBoxContainer/RightPanel/CategoryTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+theme_override_colors/font_pressed_color = Color(0.8681636, 0.93896914, 1.540184e-06, 1)
+theme_override_font_sizes/font_size = 18
+text = "Crafting"
+
+[node name="ExplorationTab" type="Button" parent="Background/MarginContainer/HBoxContainer/RightPanel/CategoryTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+theme_override_colors/font_pressed_color = Color(0.8681636, 0.93896914, 1.540184e-06, 1)
+theme_override_font_sizes/font_size = 18
+text = "Explore"
+
+[node name="SkillDescription" type="VBoxContainer" parent="Background/MarginContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescriptionTitle" type="Label" parent="Background/MarginContainer/HBoxContainer/RightPanel/SkillDescription"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Skill Description"
+horizontal_alignment = 1
+
+[node name="DescriptionText" type="Label" parent="Background/MarginContainer/HBoxContainer/RightPanel/SkillDescription"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 350)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+text = "Select a skill to view its description and requirements."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseButton" type="TextureButton" parent="Background"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_bottom = 100.0
+grow_horizontal = 0
+texture_normal = ExtResource("2_cross")
+stretch_mode = 5

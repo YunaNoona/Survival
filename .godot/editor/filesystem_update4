@@ -1,0 +1,13 @@
+res://Scenes/UI/Notebook.tscn
+res://Assets/Figma/theme.tres
+res://Assets/Shader/WaterShader.tres
+res://Assets/Shader/StylizedWaterShader.tres
+res://Scripts/Config/BulletinConfig.gd
+res://Scripts/Config/EventSystem.gd
+res://Scripts/Inventory/EquippedItemManagaer.gd
+res://Scripts/Player/Player.gd
+res://Scripts/UI/HUDNewVitality.gd
+res://Scripts/UI/Notebook/Notebook.gd
+res://Label.tres
+res://Scenes/UI/FilterButton.tscn
+res://Scenes/UI/InventorySlotNew.tscn

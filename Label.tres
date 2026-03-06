@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://byooaut2r5u0l"]
+
+[ext_resource type="FontFile" uid="uid://b4o342b2uagkc" path="res://Assets/Fonts/AmaticSC-Bold.ttf" id="1_2j6r6"]
+
+[resource]
+font = ExtResource("1_2j6r6")
+font_color = Color(0, 0, 0, 1)

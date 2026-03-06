@@ -1,0 +1,8 @@
+SkillResource
+CookingRecipeResource
+StandardMaterial3D
+ConsumableResource
+HittableObjectAttributes
+WeaponResource
+CraftingResource
+ItemResource

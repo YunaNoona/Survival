@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cv72uscwwvonh"]
+
+[ext_resource type="Texture2D" uid="uid://o3njkdqlgtwh" path="res://Assets/Figma/Normal.png" id="1_slot_normal"]
+[ext_resource type="Texture2D" uid="uid://buu722m2vttnm" path="res://Assets/Figma/Hover.png" id="2_slot_hover"]
+[ext_resource type="Texture2D" uid="uid://bioul8nycwyxg" path="res://Assets/Figma/Selected.png" id="3_slot_selected"]
+[ext_resource type="Texture2D" uid="uid://cr6hda37ko2du" path="res://Assets/Figma/Empty.png" id="4_slot_empty"]
+[ext_resource type="FontFile" uid="uid://b4o342b2uagkc" path="res://Assets/Fonts/AmaticSC-Bold.ttf" id="5_es4iv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kojqw"]
+font = ExtResource("5_es4iv")
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="InventorySlot" type="TextureButton" unique_id=1755638959]
+custom_minimum_size = Vector2(64, 64)
+toggle_mode = true
+texture_normal = ExtResource("1_slot_normal")
+texture_pressed = ExtResource("3_slot_selected")
+texture_hover = ExtResource("2_slot_hover")
+texture_disabled = ExtResource("4_slot_empty")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Stack" type="Label" parent="." unique_id=4343798]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -22.0
+offset_top = -19.0
+offset_right = -2.0
+offset_bottom = 2.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "10"
+label_settings = SubResource("LabelSettings_kojqw")
+horizontal_alignment = 2
+vertical_alignment = 1

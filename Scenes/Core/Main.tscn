@@ -1,0 +1,248 @@
+[gd_scene load_steps=18 format=3 uid="uid://0bdg4kfeqruo"]
+
+[ext_resource type="Script" uid="uid://cxelrdqigr1v" path="res://Scripts/Config/StageController.gd" id="1_4v5pd"]
+[ext_resource type="Script" uid="uid://ybri06xlo0ic" path="res://Scripts/UI/HUD.gd" id="2_t7cte"]
+[ext_resource type="Script" uid="uid://b70qljqd5vc35" path="res://Scripts/Core/MusicController.gd" id="4_4v5pd"]
+[ext_resource type="Script" uid="uid://cgedcfg18cr43" path="res://Scripts/Core/SFXController.gd" id="5_gralk"]
+[ext_resource type="Script" uid="uid://dmtwm8yw74sci" path="res://Scripts/Core/GameFadeController.gd" id="6_ah4vs"]
+[ext_resource type="Script" uid="uid://bxau1rrbufv3u" path="res://Scripts/UI/SettingController.gd" id="8_kmmkm"]
+[ext_resource type="PackedScene" uid="uid://byisrhqlg3hk8" path="res://Scenes/UI/HUD.tscn" id="8_xlfh5"]
+[ext_resource type="Script" uid="uid://dsi8m7vgbjuuc" path="res://Scripts/Config/BulletinController.gd" id="9_kmmkm"]
+[ext_resource type="Script" uid="uid://d3b1lsdrmoe0y" path="res://Scripts/UI/NotificationManager.gd" id="10_notif"]
+[ext_resource type="Texture2D" uid="uid://uw5eersrxayj" path="res://Assets/Loading/Loading_1.png" id="11_hqlsa"]
+[ext_resource type="Script" uid="uid://d1qkjd2w5r5bn" path="res://Scripts/Core/Main.gd" id="11_main"]
+[ext_resource type="Texture2D" uid="uid://dmnml4leylh51" path="res://Assets/Loading/Loading_2.png" id="12_g4bba"]
+[ext_resource type="PackedScene" uid="uid://cnutkd4aj7sbc" path="res://Scenes/UI/JoyStick.tscn" id="12_joystick"]
+[ext_resource type="Texture2D" uid="uid://222vmjtq7owb" path="res://Assets/Loading/Loading_3.png" id="13_gxgxp"]
+
+[sub_resource type="Animation" id="Animation_t7cte"]
+resource_name = "Loading"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Images:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2, 2.5, 3.5, 4, 4.5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Images:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("11_hqlsa"), ExtResource("12_g4bba"), ExtResource("13_gxgxp"), ExtResource("11_hqlsa")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LoadingLabel:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.3), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Images:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LoadingLabel:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LoadingLabel:theme_override_colors/font_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 0.30980393, 1), Color(1, 1, 1, 0.24313726), Color(0.5406308, 0.14624715, 0.91055775, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xlfh5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LoadingLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Images:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Images:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("11_hqlsa")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Images:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LoadingLabel:theme_override_colors/font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0.30980393, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xlfh5"]
+_data = {
+&"Loading": SubResource("Animation_t7cte"),
+&"RESET": SubResource("Animation_xlfh5")
+}
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("11_main")
+
+[node name="StageController" type="Node" parent="."]
+script = ExtResource("1_4v5pd")
+
+[node name="UI" type="CanvasLayer" parent="." groups=["UI", "UILayer"]]
+
+[node name="HUD" type="Node" parent="UI"]
+script = ExtResource("2_t7cte")
+
+[node name="HUD" parent="UI/HUD" instance=ExtResource("8_xlfh5")]
+
+[node name="BulletinController" type="Node" parent="UI"]
+script = ExtResource("9_kmmkm")
+
+[node name="NotificationManager" type="Node" parent="UI"]
+script = ExtResource("10_notif")
+
+[node name="JoyStick" parent="UI" instance=ExtResource("12_joystick")]
+
+[node name="MusicController" type="AudioStreamPlayer" parent="."]
+script = ExtResource("4_4v5pd")
+metadata/_custom_type_script = "uid://b70qljqd5vc35"
+
+[node name="SFXController" type="AudioStreamPlayer" parent="."]
+script = ExtResource("5_gralk")
+metadata/_custom_type_script = "uid://cgedcfg18cr43"
+
+[node name="FadingLayer" type="CanvasLayer" parent="."]
+layer = 99
+
+[node name="GameFadeController" type="ColorRect" parent="FadingLayer" node_paths=PackedStringArray("animation_player")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("6_ah4vs")
+animation_player = NodePath("AnimationPlayer")
+metadata/_custom_type_script = "uid://dmtwm8yw74sci"
+
+[node name="Images" type="TextureRect" parent="FadingLayer/GameFadeController"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_hqlsa")
+stretch_mode = 5
+
+[node name="LoadingLabel" type="Label" parent="FadingLayer/GameFadeController"]
+visible = false
+modulate = Color(1, 1, 1, 0.3233335)
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -80.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 0.30980393, 1)
+theme_override_font_sizes/font_size = 48
+text = "LOADING..."
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadingLayer/GameFadeController"]
+libraries = {
+&"": SubResource("AnimationLibrary_xlfh5")
+}
+
+[node name="SettingController" type="Node" parent="."]
+script = ExtResource("8_kmmkm")

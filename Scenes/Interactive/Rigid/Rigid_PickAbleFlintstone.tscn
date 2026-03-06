@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvvq3alj52av4"]
+
+[ext_resource type="PackedScene" uid="uid://b15kwe4iwfpso" path="res://Scenes/Interactive/Rigid/RigidPickAble.tscn" id="1_lp1dr"]
+[ext_resource type="PackedScene" uid="uid://3fvkshqxptq2" path="res://Assets/Meshes/Scene/Flintstone.tscn" id="2_11m67"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_11m67"]
+radius = 0.10176917
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_11m67"]
+points = PackedVector3Array(0.001142934, -0.07891154, -0.028417535, -0.07884047, -0.03501739, -0.056093417, -0.016327731, -0.009164989, -0.10030921, 0.08732826, -0.032476783, 0.0027323067, 0.037515484, -0.050501365, 0.09189728, -0.07879113, -0.057917193, 0.043416232, -0.08073231, 0.036497295, -0.021662615, -0.041744098, 0.055414528, -0.08882584, 0.031214856, 0.057800636, -0.07091565, 0.06263573, 0.06253852, 0.050093964, -0.00489448, 0.021270812, 0.096857324, 0.002343841, 0.096459076, 0.008966133)
+
+[node name="Rigid_PickAbleFlintstone" instance=ExtResource("1_lp1dr")]
+collision_mask = 113
+
+[node name="Pickuppable" parent="." index="0"]
+item_key = 7
+prompt = "Pick Up Flinstone"
+
+[node name="CollisionShape3D" parent="Pickuppable" index="0"]
+shape = SubResource("SphereShape3D_11m67")
+
+[node name="Flintstone" parent="." index="1" instance=ExtResource("2_11m67")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2"]
+shape = SubResource("ConvexPolygonShape3D_11m67")
